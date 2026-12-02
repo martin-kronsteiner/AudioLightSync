@@ -1,0 +1,46 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Audio Light Sync",
+        "description": "Wähle die Leuchte, die auf die Bassimpulse vom PC reagieren soll.",
+        "data": {"light_entity": "Leuchte"}
+      },
+      "reconfigure": {
+        "title": "Gesteuerte Leuchte ändern",
+        "description": "Wähle eine farbfähige Leuchte. Die PC-Kopplung und alle Einstellungen bleiben erhalten.",
+        "data": {"light_entity": "Leuchte"}
+      }
+    },
+    "error": {"color_required": "Wähle eine verfügbare Leuchte mit Farbsteuerung."},
+    "abort": {"single_instance_allowed": "Es wird derzeit nur ein Audio-PC unterstützt."}
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "PC koppeln",
+        "description": "Kopplungspfad: {webhook_path}. Hänge diesen Pfad an die interne HTTPS-Adresse von Home Assistant an. Behandle die vollständige Adresse als Geheimnis. Zum Wechseln der Leuchte wähle im Menü des Integrationseintrags ‚Neu konfigurieren‘."
+      }
+    }
+  },
+  "device": {
+    "audio_light_sync": {"name": "Audio-Lichtsynchronisation"}
+  },
+  "entity": {
+    "switch": {
+      "enabled": {"name": "Musiksynchronisation"}
+    },
+    "number": {
+      "noise_milli": {"name": "Rauschgrenze"},
+      "peak_milli": {"name": "Bass-Mindestpegel"},
+      "trigger_percent": {"name": "Impuls ab AGC"},
+      "release_percent": {"name": "Ruhe unter AGC"},
+      "agc_seconds": {"name": "AGC-Abklingzeit"},
+      "pulse_hold_seconds": {"name": "Impuls-Mindestdauer"},
+      "rest_hue": {"name": "Ruhe-Farbton"},
+      "rest_brightness": {"name": "Ruhe-Helligkeit"},
+      "pulse_hue": {"name": "Impuls-Farbton"},
+      "pulse_brightness": {"name": "Impuls-Helligkeit"}
+    }
+  }
+}

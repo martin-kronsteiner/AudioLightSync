@@ -1,0 +1,18 @@
+{
+  "domain": "audio_light_sync",
+  "name": "Audio Light Sync",
+  "version": "0.1.4",
+  "documentation": "https://github.com/martin-kronsteiner/AudioLightSync#readme",
+  "issue_tracker": "https://github.com/martin-kronsteiner/AudioLightSync/issues",
+  "codeowners": [
+    "@martin-kronsteiner"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "lovelace",
+    "webhook"
+  ],
+  "requirements": [],
+  "iot_class": "local_push"
+}
