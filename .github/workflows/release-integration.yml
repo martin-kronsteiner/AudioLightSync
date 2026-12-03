@@ -1,0 +1,42 @@
+name: Release Audio Light Sync integration
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/release-integration.yml
+      - custom_components/audio_light_sync/manifest.json
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate installable integration
+        run: |
+          python3 -m json.tool hacs.json >/dev/null
+          python3 -m json.tool custom_components/audio_light_sync/manifest.json >/dev/null
+          node --check custom_components/audio_light_sync/frontend/audio-light-sync-card.js
+      - name: Read version
+        id: version
+        run: |
+          version=$(python3 -c 'import json; print(json.load(open("custom_components/audio_light_sync/manifest.json"))["version"])')
+          echo "value=$version" >> "$GITHUB_OUTPUT"
+      - name: Publish integration release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.version.outputs.value }}
+        run: |
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            echo "Release $VERSION already exists"
+            exit 0
+          fi
+          gh release create "$VERSION" --target "$GITHUB_SHA" --latest \
+            --title "Audio Light Sync $VERSION" \
+            --notes "HA integration $VERSION: colored split power control for Musikring. Existing entities and Windows pairing are retained. The Windows application has its own version."
